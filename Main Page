@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minds & Data - Futuristic Consulting Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            margin: 0; padding: 0; 
+            background: linear-gradient(to bottom, #000, #001f3f); 
+            color: #fff; 
+            overflow-x: hidden; 
+        }
+        header { 
+            background: rgba(0, 0, 0, 0.8); 
+            padding: 20px; 
+            position: sticky; top: 0; 
+            z-index: 100; 
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); /* Neon glow */
+        }
+        .logo { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 2em; 
+            color: #00ffff; /* Cyan neon */
+            text-shadow: 0 0 10px #00ffff;
+        }
+        nav { 
+            float: right; 
+        }
+        nav ul { 
+            list-style: none; 
+            margin: 0; padding: 0; 
+        }
+        nav li { 
+            display: inline-block; 
+            margin-left: 20px; 
+            position: relative; 
+        }
+        nav a { 
+            color: #fff; 
+            text-decoration: none; 
+            transition: color 0.3s, text-shadow 0.3s; 
+        }
+        nav a:hover { 
+            color: #00ffff; 
+            text-shadow: 0 0 5px #00ffff; 
+        }
+        .dropdown-content { 
+            display: none; 
+            position: absolute; 
+            background: rgba(0, 0, 0, 0.9); 
+            min-width: 160px; 
+            box-shadow: 0 0 10px #00ffff; 
+            z-index: 1; 
+        }
+        .dropdown-content a { 
+            display: block; 
+            padding: 10px; 
+        }
+        .dropdown:hover .dropdown-content { display: block; } /* Dropdown like RTX */
+        .hero { 
+            text-align: center; 
+            padding: 100px 20px; 
+            background: url('https://via.placeholder.com/1920x600/001f3f/00ffff?text=Futuristic+Hero+Image') no-repeat center/cover; /* Replace with sci-fi image */
+            animation: fadeIn 2s; 
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        section { 
+            padding: 50px 20px; 
+            max-width: 1200px; 
+            margin: auto; 
+            animation: fadeIn 1s; 
+        }
+        h2 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00ffff; 
+            text-shadow: 0 0 5px #00ffff; 
+        }
+        .chat-container { 
+            background: rgba(255, 255, 255, 0.1); 
+            border: 1px solid #00ffff; 
+            border-radius: 10px; 
+            padding: 20px; 
+            height: 400px; 
+            overflow-y: scroll; 
+            margin-bottom: 20px; 
+        }
+        .chat-message { 
+            margin: 10px 0; 
+            padding: 10px; 
+            border-radius: 20px; 
+            max-width: 80%; 
+        }
+        .user { background: #00ffff; color: #000; float: right; clear: both; }
+        .consultant { background: #fff; color: #000; float: left; clear: both; }
+        input[type="text"] { 
+            width: 80%; 
+            padding: 10px; 
+            border: 1px solid #00ffff; 
+            background: transparent; 
+            color: #fff; 
+        }
+        button { 
+            padding: 10px 20px; 
+            background: #00ffff; 
+            border: none; 
+            color: #000; 
+            cursor: pointer; 
+        }
+        .pricing { display: flex; justify-content: space-around; flex-wrap: wrap; }
+        .price-card { 
+            background: rgba(255, 255, 255, 0.1); 
+            border: 1px solid #00ffff; 
+            padding: 20px; 
+            margin: 10px; 
+            width: 300px; 
+            text-align: center; 
+            box-shadow: 0 0 10px #00ffff; 
+            transition: transform 0.3s; 
+        }
+        .price-card:hover { transform: scale(1.05); }
+        footer { 
+            background: rgba(0, 0, 0, 0.8); 
+            text-align: center; 
+            padding: 10px; 
+        }
+        /* Clear floats */
+        .clearfix::after { content: ""; clear: both; display: table; }
+    </style>
+    <!-- Stripe Buy Button Script -->
+    <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+</head>
+<body>
+    <header class="clearfix">
+        <div class="logo">Minds & Data</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#services">Services</a>
+                    <div class="dropdown-content">
+                        <a href="#personal">Personal</a>
+                        <a href="#corporate">Corporate</a>
+                        <a href="#government">Government</a>
+                    </div>
+                </li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#chat">Consultation Chat</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section id="home" class="hero">
+        <h1>Unlock Insights in a Futuristic World</h1>
+        <p>Expert consulting for everyday queries and geopolitical strategies.</p>
+    </section>
+    <section id="services">
+        <h2>Our Capabilities</h2> <!-- RTX-like terminology -->
+        <p id="personal">Personal Consulting: Answers to daily questions.</p>
+        <p id="corporate">Corporate Advisory: Geopolitical and sociological insights for businesses.</p>
+        <p id="government">Government Consulting: Strategic advice for global issues.</p>
+    </section>
+    <section id="pricing">
+        <h2>Pricing & Subscriptions</h2>
+        <p>Pay one-time for sessions or subscribe monthly for unlimited access.</p>
+        <div class="pricing">
+            <div class="price-card">
+                <h3>One-Time Session</h3>
+                <p>$50 per consultation</p>
+                <stripe-buy-button
+                  buy-button-id="buy_btn_YourOneTimeIDHere"
+                  publishable-key="pk_test_YourTestKeyHere"
+                >
+                </stripe-buy-button>
+            </div>
+            <div class="price-card">
+                <h3>Monthly Subscription</h3>
+                <p>$29/month for unlimited chats</p>
+                <stripe-buy-button
+                  buy-button-id="buy_btn_YourSubscriptionIDHere" <!-- Use Stripe subscription product -->
+                  publishable-key="pk_test_YourTestKeyHere"
+                >
+                </stripe-buy-button>
+            </div>
+            <div class="price-card">
+                <h3>Enterprise Package</h3>
+                <p>$500/month for teams</p>
+                <stripe-buy-button
+                  buy-button-id="buy_btn_YourEnterpriseIDHere"
+                  publishable-key="pk_test_YourTestKeyHere"
+                >
+                </stripe-buy-button>
+            </div>
+        </div>
+    </section>
+    <section id="chat">
+        <h2>Private Consultation Messenger</h2>
+        <p>Start a secure, private chat after payment. Demo below (placeholder responses).</p>
+        <div class="chat-container" id="chatBox"></div>
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </section>
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Minds & Data is operated by Darrin Browder Jr., owner of the parent company.</p>
+    </section>
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: info@mindsanddata.com</p>
+        <p>Phone: (123) 456-7890</p>
+    </section>
+    <footer>
+        <p>&copy; 2025 Minds & Data. All rights reserved.</p>
+    </footer>
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatBox = document.getElementById('chatBox');
+            if (input.value.trim() === '') return;
+
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.classList.add('chat-message', 'user');
+            userMsg.textContent = input.value;
+            chatBox.appendChild(userMsg);
+
+            // Simulated consultant response
+            setTimeout(() => {
+                const consultantMsg = document.createElement('div');
+                consultantMsg.classList.add('chat-message', 'consultant');
+                consultantMsg.textContent = 'Thank you for your query. Analyzing data... [Placeholder response]';
+                chatBox.appendChild(consultantMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
